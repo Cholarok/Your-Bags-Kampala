@@ -1,0 +1,10 @@
+.content-area {
+  flex: 1;
+  background: #f90505;
+  padding: 40px;
+  border-radius: 4px;
+}
+.content-area h1 {
+  color: var(--dombelo-red);
+  margin-bottom: 20px;
+}

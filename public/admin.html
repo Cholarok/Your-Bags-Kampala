@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/base.css" />
+  </head>
+  <body style="padding: 40px 8%">
+    <h1>Manage Inventory</h1>
+    <form id="addForm" style="max-width: 400px; margin-top: 20px">
+      <input
+        type="text"
+        id="name"
+        placeholder="Bag Name"
+        style="width: 100%; padding: 10px; margin-bottom: 10px"
+      />
+      <input
+        type="text"
+        id="price"
+        placeholder="Price (150,000)"
+        style="width: 100%; padding: 10px; margin-bottom: 10px"
+      />
+      <select
+        id="category"
+        style="width: 100%; padding: 10px; margin-bottom: 10px"
+      >
+        <option value="handbags">Handbags</option>
+        <option value="backpacks">Backpacks</option>
+        <option value="totes">Tote Bags</option>
+        <option value="travel">Travel Bags</option>
+      </select>
+      <input
+        type="text"
+        id="image"
+        placeholder="Image Name (bag1.jpg)"
+        style="width: 100%; padding: 10px; margin-bottom: 10px"
+      />
+      <button
+        type="submit"
+        class="cta-wa"
+        style="border: none; cursor: pointer"
+      >
+        Add Bag
+      </button>
+    </form>
+
+    <div
+      id="inventory"
+      style="
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 20px;
+      "
+    ></div>
+
+    <script>
+      async function load() {
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        document.getElementById("inventory").innerHTML = data
+          .map(
+            (b, i) => `
+                <div style="border:1px solid #ddd; padding:10px; text-align:center;">
+                    <p>${b.name}</p>
+                    <button onclick="del(${i})" style="color:red; cursor:pointer; background:none; border:none;">Delete</button>
+                </div>
+            `
+          )
+          .join("");
+      }
+      document.getElementById("addForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const bag = {
+          name: name.value,
+          price: price.value,
+          category: category.value,
+          image: image.value,
+        };
+        await fetch("/api/products", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(bag),
+        });
+        load();
+      };
+      async function del(i) {
+        await fetch(`/api/products/${i}`, { method: "DELETE" });
+        load();
+      }
+      load();
+    </script>
+  </body>
+</html>

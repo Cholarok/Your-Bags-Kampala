@@ -1,0 +1,113 @@
+:root {
+  --purple: #23d10d;
+  --dark: #1a1c22;
+  --cream: #fdfaf7;
+  --text: #666;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.logo-area img {
+  height: 45px;
+}
+.brand h1 {
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.brand p {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  margin-left: 25px;
+  font-weight: 600;
+}
+.cta-wa {
+  background: var(--purple);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+footer {
+  padding: 60px 8%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  border-top: 1px solid #f00bb7;
+}
+/* Footer Link Styling */
+.footer-link {
+  display: block;
+  text-decoration: none;
+  color: #666;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-link:hover {
+  color: var(--purple);
+  padding-left: 5px; /* Subtle move effect */
+}
+
+/* Social Media Icon Styling */
+.social-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #666;
+  margin-bottom: 15px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.social-links i {
+  font-size: 18px;
+  width: 20px; /* Keeps icons aligned */
+}
+
+.social-links a:hover {
+  color: var(--purple);
+}
+
+/* Specific Brand Colors on Hover (Optional) */
+.social-links a:hover .fa-tiktok {
+  color: #000;
+}
+.social-links a:hover .fa-instagram {
+  color: #e1306c;
+}
+.social-links a:hover .fa-twitter {
+  color: #1da1f2;
+}

@@ -1,0 +1,25 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px 5%;
+}
+.contact-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+}
+.contact-form button {
+  background: var(--abanista-blue);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.info-card {
+  background: #f4f4f4;
+  padding: 25px;
+  border-left: 4px solid var(--abanista-orange);
+}

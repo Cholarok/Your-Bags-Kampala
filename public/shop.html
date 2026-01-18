@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop | Your Bags Kampala</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      /* SEARCH BAR STYLES */
+      .search-area {
+        padding: 20px 8%;
+        background: var(--cream);
+        display: flex;
+        justify-content: center;
+      }
+      .search-input {
+        width: 100%;
+        max-width: 500px;
+        padding: 12px 20px;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        outline: none;
+      }
+
+      .filter-bar {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 8%;
+        overflow-x: auto;
+        background: var(--cream);
+      }
+      .f-btn {
+        padding: 8px 18px;
+        border: 1px solid var(--purple);
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      .f-btn.active {
+        background: var(--purple);
+        color: white;
+      }
+
+      .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 25px;
+        padding: 40px 8%;
+      }
+
+      /* BAG CARD WITH REVIEWS */
+      .bag-card {
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 20px;
+        text-align: center;
+        background: white;
+      }
+      .bag-card img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+      .stars {
+        color: #ffcc00;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .review-count {
+        font-size: 12px;
+        color: gray;
+        margin-left: 5px;
+      }
+
+      /* MODAL STYLES (For adding reviews) */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 400px;
+      }
+      .modal-content input,
+      .modal-content textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="index.html" class="logo-container">
+        <img
+          src="images/logo.png"
+          alt="Logo"
+          class="logo-img"
+          onerror="this.src='https://via.placeholder.com/45'"
+        />
+        <div class="brand"><h1>Your Bags Kampala</h1></div>
+      </a>
+      <nav>
+        <a href="shop.html">Products</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="https://wa.me/256753705492" class="cta-wa">WhatsApp</a>
+      </nav>
+    </header>
+
+    <!-- SEARCH BAR -->
+    <div class="search-area">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search for bags (e.g. 'black tote')..."
+        onkeyup="handleSearch()"
+      />
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+      <button class="f-btn active" onclick="filterBags('all', this)">
+        All
+      </button>
+      <button class="f-btn" onclick="filterBags('handbags', this)">
+        Handbags
+      </button>
+      <button class="f-btn" onclick="filterBags('backpacks', this)">
+        Backpacks
+      </button>
+      <button class="f-btn" onclick="filterBags('totes', this)">Tote Bags</button>
+      <button class="f-btn" onclick="filterBags('travel', this)">Travel Bags</button>
+      <button class="f-btn" onclick="filterBags('Laptop', this)">Laptop Bags</button>
+    </div>
+    </div>
+    </div>
+
+    <div id="shop-container" class="shop-grid"></div>
+
+    <!-- REVIEW MODAL -->
+    <div id="reviewModal" class="modal">
+      <div class="modal-content">
+        <h3>Write a Review</h3>
+        <input type="text" id="revName" placeholder="Your Name" />
+        <select id="revRating" style="width: 100%; padding: 10px">
+          <option value="5">5 Stars - Excellent</option>
+          <option value="4">4 Stars - Very Good</option>
+          <option value="3">3 Stars - Average</option>
+        </select>
+        <textarea id="revComment" placeholder="Your experience..."></textarea>
+        <button
+          onclick="submitReview()"
+          class="cta-wa"
+          style="width: 100%; border: none"
+        >
+          Submit Review
+        </button>
+        <button
+          onclick="closeModal()"
+          style="
+            background: none;
+            border: none;
+            color: gray;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+          "
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let allBags = [];
+      let currentBagIndex = null;
+
+      async function load() {
+        const res = await fetch("/api/products");
+        allBags = await res.json();
+        render(allBags);
+      }
+
+      function render(items) {
+        const container = document.getElementById("shop-container");
+        container.innerHTML = items
+          .map((bag, index) => {
+            const reviews = bag.reviews || [];
+            const avgRating =
+              reviews.length > 0
+                ? (
+                    reviews.reduce((a, b) => a + parseInt(b.rating), 0) /
+                    reviews.length
+                  ).toFixed(1)
+                : "5.0";
+
+            return `
+                <div class="bag-card">
+                    <img src="images/${bag.image}" onerror="this.src='https://via.placeholder.com/300'">
+                    <h3>${bag.name}</h3>
+                    <div class="stars">
+                        <i class="fas fa-star"></i> ${avgRating} 
+                        <span class="review-count" onclick="openReviewModal(${index})" style="cursor:pointer; text-decoration:underline;">(${reviews.length} reviews)</span>
+                    </div>
+                    <p style="font-weight:bold; color:var(--purple);">UGX ${bag.price}</p>
+                    <a href="https://wa.me/256753705492?text=I want ${bag.name}" class="cta-wa" style="display:block;margin-top:10px;">Order Now</a>
+                </div>
+            `;
+          })
+          .join("");
+      }
+
+      // SEARCH LOGIC
+      function handleSearch() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const filtered = allBags.filter(
+          (bag) =>
+            bag.name.toLowerCase().includes(query) ||
+            bag.category.toLowerCase().includes(query)
+        );
+        render(filtered);
+      }
+
+      // FILTER LOGIC
+      function filterBags(category, btn) {
+        document
+          .querySelectorAll(".f-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (category === "all") render(allBags);
+        else render(allBags.filter((b) => b.category === category));
+      }
+
+      // REVIEW LOGIC
+      function openReviewModal(index) {
+        currentBagIndex = index;
+        document.getElementById("reviewModal").style.display = "flex";
+      }
+
+      function closeModal() {
+        document.getElementById("reviewModal").style.display = "none";
+      }
+
+      async function submitReview() {
+        const review = {
+          user: document.getElementById("revName").value,
+          rating: document.getElementById("revRating").value,
+          comment: document.getElementById("revComment").value,
+        };
+
+        await fetch(`/api/products/${currentBagIndex}/review`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(review),
+        });
+
+        alert("Review submitted!");
+        closeModal();
+        load(); // Refresh data
+      }
+
+      load();
+    </script>
+  </body>
+</html>

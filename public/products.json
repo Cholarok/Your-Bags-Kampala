@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Designer Tote",
+    "price": "150,000",
+    "category": "handbags",
+    "image": "https://via.placeholder.com/300x300?text=Handbag"
+  },
+  {
+    "id": 2,
+    "name": "Urban Explorer",
+    "price": "120,000",
+    "category": "backpacks",
+    "image": "https://via.placeholder.com/300x300?text=Backpack"
+  },
+  {
+    "id": 3,
+    "name": "Weekend Traveler",
+    "price": "250,000",
+    "category": "travel",
+    "image": "https://via.placeholder.com/300x300?text=Travel+Bag"
+  },
+  {
+    "id": 4,
+    "name": "Mini Party Clutch",
+    "price": "80,000",
+    "category": "clutches",
+    "image": "https://via.placeholder.com/300x300?text=Clutch"
+  }
+]
